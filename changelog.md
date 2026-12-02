@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.1.2
+
+- Ported to GD 2.2091 & Geode v6.1.0
+
 ## v1.1.1
 
 - Ported to GD 2.2081 & Geode v5.0.1

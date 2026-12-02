@@ -1,19 +1,18 @@
 {
-	"geode": "5.0.1",
+	"geode": "6.1.0",
 	"gd": {
-		"win": "2.2081",
-		"android": "2.2081",
-		"mac": "2.2081",
-		"ios": "2.2081"
+		"win": "2.2091",
+		"android": "2.2091",
+		"mac": "2.2091",
+		"ios": "2.2091"
 	},
 	"id": "ninsam.to_the_recent_taaaab",
 	"name": "To The Recent TAAAAB!",
-	"version": "v1.1.1",
+	"version": "v1.1.2",
 	"developer": "NinSam",
 	"description": "Clicking the recent tab will play the iconic evw line!",
 	"tags": ["joke"],
 	"resources":{
-
 		"files":["resources/*ogg"]
 	},
 	"links": {
@@ -55,5 +54,6 @@
 			"type": "custom:set-voiceline-audio",
 			"enable-if": "enable-set-voiceline"
 		}
+		
 	}
 }

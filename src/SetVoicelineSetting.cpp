@@ -34,11 +34,11 @@ public:
 
 class SetVoicelineSettingNode : public SettingNodeV3{
 protected:
-    CCMenuItemSpriteExtra* m_button;
-    CCMenuItemSpriteExtra* m_button1;
-    CCMenuItemSpriteExtra* m_button2;
-    CCMenuItemSpriteExtra* m_button3;
-    CCMenuItemSpriteExtra* m_button4;
+    Button* m_button;
+    Button* m_button1;
+    Button* m_button2;
+    Button* m_button3;
+    Button* m_button4;
 
     bool init(std::shared_ptr<SetVoicelineSetting> setting, float width){
         if (!SettingNodeV3::init(setting, width))
@@ -46,16 +46,14 @@ protected:
 
         this->setContentHeight(50);
 
-        auto screenSize = CCDirector::sharedDirector()->getWinSize();
-
         auto sprite = CCSprite::createWithSpriteFrameName("GJ_playMusicBtn_001.png");
         sprite->setScale(0.6f);
 
-        auto label = CCLabelBMFont::create("1", "bigFont.fnt");
-        auto label1 = CCLabelBMFont::create("2", "bigFont.fnt");
-        auto label2 = CCLabelBMFont::create("3", "bigFont.fnt");
-        auto label3 = CCLabelBMFont::create("4", "bigFont.fnt");
-        auto label4 = CCLabelBMFont::create("5", "bigFont.fnt");
+        auto label = Label::create("1", "bigFont.fnt");
+        auto label1 = Label::create("2", "bigFont.fnt");
+        auto label2 = Label::create("3", "bigFont.fnt");
+        auto label3 = Label::create("4", "bigFont.fnt");
+        auto label4 = Label::create("5", "bigFont.fnt");
 
         label->setScale(0.4f);
         label1->setScale(0.4f);
@@ -63,12 +61,40 @@ protected:
         label3->setScale(0.4f);
         label4->setScale(0.4f);
     
-        m_button = CCMenuItemSpriteExtra::create(sprite, this, menu_selector(SetVoicelineSettingNode::onAudio1));
-        m_button1 = CCMenuItemSpriteExtra::create(sprite, this, menu_selector(SetVoicelineSettingNode::onAudio2));
-        m_button2 = CCMenuItemSpriteExtra::create(sprite, this, menu_selector(SetVoicelineSettingNode::onAudio3));
-        m_button3 = CCMenuItemSpriteExtra::create(sprite, this, menu_selector(SetVoicelineSettingNode::onAudio4));
-        m_button4 = CCMenuItemSpriteExtra::create(sprite, this, menu_selector(SetVoicelineSettingNode::onAudio5));
+        m_button = Button::createWithNode(
+            sprite,
+            [this](Button* voiceline1) {
+                SetVoicelineSettingNode::onVoiceline1(voiceline1);
+            }
+        );
 
+        m_button1 = Button::createWithNode(
+            sprite,
+            [this](Button* voiceline2) {
+                SetVoicelineSettingNode::onVoiceline2(voiceline2);
+            }
+        );
+
+        m_button2 = Button::createWithNode(
+            sprite,
+            [this](Button* voiceline3) {
+                SetVoicelineSettingNode::onVoiceline3(voiceline3);
+            }
+        );
+
+        m_button3 = Button::createWithNode(
+            sprite,
+            [this](Button* voiceline4) {
+                SetVoicelineSettingNode::onVoiceline4(voiceline4);
+            }
+        );
+
+        m_button4 = Button::createWithNode(
+            sprite,
+            [this](Button* voiceline5) {
+                SetVoicelineSettingNode::onVoiceline5(voiceline5);
+            }
+        );
 
         this->getButtonMenu()->addChildAtPosition(m_button, Anchor::Center, CCPoint{-55,-7});
         this->getButtonMenu()->addChildAtPosition(m_button1, Anchor::Center, CCPoint{-22,-7});
@@ -89,7 +115,7 @@ protected:
         
         return true;
     }
-    
+
     void updateState(CCNode* invoker) override{
         SettingNodeV3::updateState(invoker);
 
@@ -128,7 +154,7 @@ protected:
 
     }
 
-    void onAudio1(CCObject*){
+    void onVoiceline1(CCObject* voiceline1){
 
         FMODAudioEngine::sharedEngine()->m_globalChannel->stop();
 		FMODAudioEngine::sharedEngine()->m_system->update();
@@ -136,7 +162,7 @@ protected:
         
     }
 
-    void onAudio2(CCObject*){
+    void onVoiceline2(CCObject* voiceline2){
 
         FMODAudioEngine::sharedEngine()->m_globalChannel->stop();
 		FMODAudioEngine::sharedEngine()->m_system->update();
@@ -144,7 +170,7 @@ protected:
         
     }
 
-    void onAudio3(CCObject*){
+    void onVoiceline3(CCObject* voiceline3){
 
         FMODAudioEngine::sharedEngine()->m_globalChannel->stop();
 		FMODAudioEngine::sharedEngine()->m_system->update();
@@ -152,7 +178,7 @@ protected:
         
     }
 
-    void onAudio4(CCObject*){
+    void onVoiceline4(CCObject* voiceline4){
 
         FMODAudioEngine::sharedEngine()->m_globalChannel->stop();
 		FMODAudioEngine::sharedEngine()->m_system->update();
@@ -160,7 +186,7 @@ protected:
         
     }
 
-    void onAudio5(CCObject*){
+    void onVoiceline5(CCObject* voiceline5){
 
         FMODAudioEngine::sharedEngine()->m_globalChannel->stop();
 		FMODAudioEngine::sharedEngine()->m_system->update();
